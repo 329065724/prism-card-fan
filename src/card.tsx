@@ -12,9 +12,9 @@ export type CardDef = {
 	kind: Kind;
 };
 
-export const CARD_W = 156;
-export const CARD_H = 350;
-const ART_H = 190;
+export const CARD_W = 176;
+export const CARD_H = 342;
+const ART_H = 258;
 
 const Logo: React.FC = () => (
 	<div
@@ -105,13 +105,13 @@ export const CardFace: React.FC<{def: CardDef}> = ({def}) => {
 				{def.num}
 			</div>
 
-			<div style={{position: 'absolute', left: 11, right: 11, top: 209}}>
+			<div style={{position: 'absolute', left: 12, right: 12, top: 270}}>
 				<div
 					style={{
 						display: 'flex',
 						justifyContent: 'space-between',
 						fontFamily: SANS,
-						fontSize: 5.2,
+						fontSize: 4.8,
 						fontWeight: 600,
 						letterSpacing: 0.45,
 						color: '#8B9298',
@@ -122,48 +122,31 @@ export const CardFace: React.FC<{def: CardDef}> = ({def}) => {
 				</div>
 				<div
 					style={{
-						marginTop: 5,
-						display: 'inline-block',
-						borderRadius: 2.5,
-						padding: '2.5px 5px',
+						marginTop: 3,
 						fontFamily: SANS,
-						fontSize: 5.4,
+						fontSize: 5.2,
 						fontWeight: 700,
-						letterSpacing: 0.55,
+						letterSpacing: 0.6,
 						lineHeight: 1,
-						background: def.hot ? BRAND : 'transparent',
-						color: def.hot ? '#FFFFFF' : '#7E868D',
-						border: def.hot ? '1px solid ' + BRAND : '1px solid #C6CDD2',
+						color: '#7E868D',
 					}}
 				>
 					{def.tag}
 				</div>
 				<div
 					style={{
-						marginTop: 7,
+						marginTop: 3,
 						fontFamily: SANS,
-						fontSize: 17.5,
+						fontSize: 14.2,
 						fontWeight: 800,
-						letterSpacing: -0.3,
-						lineHeight: 0.92,
+						letterSpacing: -0.25,
+						lineHeight: 0.96,
 						color: '#111517',
 						textTransform: 'uppercase',
 						whiteSpace: 'pre-line',
 					}}
 				>
 					{def.name}
-				</div>
-				<div
-					style={{
-						marginTop: 8,
-						fontFamily: SANS,
-						fontSize: 5.6,
-						fontWeight: 500,
-						letterSpacing: 0.55,
-						color: '#7B838A',
-					}}
-				>
-					{def.trait}
 				</div>
 			</div>
 
@@ -173,7 +156,7 @@ export const CardFace: React.FC<{def: CardDef}> = ({def}) => {
 					left: 0,
 					right: 0,
 					bottom: 0,
-					height: 11,
+					height: 8,
 					background: '#DCE2E6',
 					borderTop: '1px solid #CBD3D8',
 					display: 'flex',
@@ -181,7 +164,7 @@ export const CardFace: React.FC<{def: CardDef}> = ({def}) => {
 					justifyContent: 'space-between',
 					padding: '0 9px',
 					fontFamily: SANS,
-					fontSize: 4.2,
+					fontSize: 3.6,
 					fontWeight: 600,
 					letterSpacing: 0.7,
 					color: '#8B9298',

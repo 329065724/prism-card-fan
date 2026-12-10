@@ -20,19 +20,22 @@ type Params = {
 };
 
 const KEY: Params[] = [
-	{t: 0, S: 1.16, L: 12, phi: 20, cx: 250, cy: 240, rz: 30, rx: 5, fan: 0.8, sag: 0.3, k: 0.1},
-	{t: 8, S: 1.1, L: 22, phi: 21, cx: 280, cy: 255, rz: 27, rx: 6, fan: 0.3, sag: 0.5, k: 0.12},
-	{t: 15, S: 1.2, L: 92, phi: 21, cx: 395, cy: 255, rz: -8, rx: 10, fan: -0.8, sag: 4.5, k: 0.25},
-	{t: 24, S: 1.24, L: 108, phi: 20.5, cx: 590, cy: 330, rz: -8, rx: 12, fan: -0.7, sag: 4.0, k: 0.16},
-	{t: 36, S: 1.26, L: 110, phi: 20.7, cx: 613, cy: 347, rz: -8, rx: 12, fan: -0.6, sag: 3.2, k: 0.12},
-	{t: 60, S: 1.28, L: 108, phi: 18.5, cx: 598, cy: 344, rz: -7, rx: 15, fan: -0.5, sag: 4.0, k: 0.1},
-	{t: 90, S: 1.3, L: 108, phi: 17.5, cx: 579, cy: 333, rz: -6, rx: 18, fan: -0.4, sag: 3.8, k: 0.09},
-	{t: 105, S: 1.32, L: 102, phi: 8, cx: 590, cy: 340, rz: -4, rx: 21, fan: -0.2, sag: 2.8, k: 0.08},
-	{t: 120, S: 1.34, L: 88, phi: 4, cx: 572, cy: 366, rz: 0, rx: 24, fan: 0, sag: 1.4, k: 0.08},
-	{t: 135, S: 1.33, L: 86, phi: -18, cx: 545, cy: 380, rz: -3, rx: 32, fan: 0, sag: 2.4, k: 0.09},
-	{t: 165, S: 1.35, L: 84, phi: -28, cx: 495, cy: 430, rz: -6, rx: 42, fan: 0, sag: 2.6, k: 0.09},
-	{t: 200, S: 1.38, L: 86, phi: -33, cx: 480, cy: 480, rz: -8, rx: 50, fan: 0, sag: 2.6, k: 0.08},
-	{t: 231, S: 1.4, L: 88, phi: -36, cx: 472, cy: 505, rz: -9, rx: 54, fan: 0, sag: 2.6, k: 0.07},
+	{t: 0, S: 0.95, L: 12, phi: 25, cx: 295, cy: 140, rz: 25, rx: 46, fan: 0.4, sag: 0.4, k: 0.12},
+	{t: 8, S: 1.2, L: 18, phi: 26, cx: 330, cy: 168, rz: 12, rx: 55, fan: 0.35, sag: 0.6, k: 0.15},
+	{t: 16, S: 0.92, L: 40, phi: 25, cx: 460, cy: 165, rz: -14, rx: 58, fan: 0.28, sag: 1.3, k: 0.18},
+	{t: 24, S: 1.5, L: 92, phi: 24, cx: 640, cy: 310, rz: -10, rx: 50, fan: 0.12, sag: 1.8, k: 0.15},
+	{t: 31, S: 1.57, L: 109, phi: 25, cx: 661, cy: 313, rz: -9, rx: 52, fan: 0.1, sag: 2.35, k: 0.12},
+	{t: 46, S: 1.57, L: 113, phi: 25.3, cx: 668, cy: 309, rz: -8.5, rx: 55, fan: 0.1, sag: 2.48, k: 0.11},
+	{t: 61, S: 1.57, L: 113, phi: 25.2, cx: 675, cy: 309, rz: -8, rx: 57, fan: 0.1, sag: 2.52, k: 0.1},
+	{t: 91, S: 1.57, L: 113, phi: 24.7, cx: 654, cy: 299, rz: -8, rx: 58, fan: 0.1, sag: 2.51, k: 0.09},
+	{t: 106, S: 1.55, L: 113, phi: 25.3, cx: 648, cy: 294, rz: -8, rx: 59, fan: 0.1, sag: 2.53, k: 0.09},
+	{t: 121, S: 1.4, L: 84, phi: -1.2, cx: 594, cy: 278, rz: -9, rx: 60, fan: 0.1, sag: 1.24, k: 0.09},
+	{t: 136, S: 1.25, L: 81, phi: -44.8, cx: 541, cy: 289, rz: -11, rx: 61, fan: 0.1, sag: 0.12, k: 0.08},
+	{t: 151, S: 1.17, L: 86.5, phi: -47.5, cx: 492, cy: 335, rz: -12, rx: 61, fan: 0.1, sag: 0.05, k: 0.08},
+	{t: 166, S: 1.18, L: 87, phi: -47.9, cx: 480, cy: 339, rz: -12, rx: 61, fan: 0.1, sag: 0.02, k: 0.08},
+	{t: 196, S: 1.2, L: 86.5, phi: -46.8, cx: 462, cy: 355, rz: -12, rx: 62, fan: 0.1, sag: 0.03, k: 0.075},
+	{t: 226, S: 1.2, L: 86.5, phi: -46.6, cx: 452, cy: 366, rz: -12, rx: 62, fan: 0.1, sag: 0.02, k: 0.07},
+	{t: 231, S: 1.2, L: 86.5, phi: -46.6, cx: 452, cy: 366, rz: -12, rx: 62, fan: 0.1, sag: 0.02, k: 0.07},
 ];
 
 const interp = (f: number): Params => {
@@ -80,7 +83,7 @@ export const CardFan: React.FC = () => {
 					style={{
 						position: 'absolute',
 						inset: 0,
-						perspective: '1100px',
+						perspective: '3200px',
 						perspectiveOrigin: '50% 42%',
 					}}
 				>
@@ -88,7 +91,7 @@ export const CardFan: React.FC = () => {
 						{CARDS.map((def, i) => {
 							const o = i - (N - 1) / 2;
 							const x = p.cx + o * p.L * Math.cos(phi);
-							const y = p.cy + o * p.L * Math.sin(phi) + p.sag * Math.pow(Math.abs(o), 1.75);
+							const y = p.cy + o * p.L * Math.sin(phi) + p.sag * o * o;
 							const s = p.S * (1 + (p.k * o) / 6.5);
 							const rz = p.rz + o * p.fan;
 							return (

@@ -290,10 +290,12 @@ export const Avatar: React.FC<{kind: Kind; p: Palette}> = ({kind, p}) => {
 	return (
 		<svg width="100%" height="100%" viewBox="0 0 160 190" preserveAspectRatio="xMidYMid slice">
 			<rect width="160" height="190" fill={p.bg} />
-			<circle cx="82" cy="96" r="64" fill={p.light} opacity="0.16" />
-			<g transform="translate(0,54)">
-				<Shards p={p} />
-				<Part p={p} />
+			<g transform="translate(80,150) scale(1.28) translate(-80,-150)">
+				<circle cx="82" cy="96" r="64" fill={p.light} opacity="0.16" />
+				<g transform="translate(0,54)">
+					<Shards p={p} />
+					<Part p={p} />
+				</g>
 			</g>
 		</svg>
 	);
