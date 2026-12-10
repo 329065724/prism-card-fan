@@ -21,11 +21,11 @@ Rendered file: `out/CardFan.mp4` (H.264, no audio).
 
 | Time | Phase |
 | --- | --- |
-| 0.0 – 0.3 s | Tight deck enters at the top-left, tilted +30°, front card closest to camera |
-| 0.3 – 0.5 s | Deck explodes into a full fan: 14 cards spread along a descending-right diagonal |
-| 0.5 – 3.5 s | Hold / drift: row angle ≈ +20°, bowed downward at both ends, cards tilt slightly counter-clockwise, gentle scale breathing |
-| 3.5 – 4.5 s | Fast counter-clockwise sweep: the row pivots through horizontal into a rising-right diagonal |
-| 4.5 – 7.7 s | Cards stack into a diagonal cascade (bottom-left → top-right), rotateX up to 54° for the grazing keystone look, then settle |
+| 0.0 – 0.3 s | Tight deck enters at the top-left, tilted clockwise ≈ +25° and pitched back ≈ 46°, clipped by the top edge |
+| 0.3 – 1.0 s | Deck explodes into a full fan: 14 cards spread along a descending-right diagonal while scaling up ~1.7× |
+| 1.0 – 3.5 s | Hold / drift: row angle ≈ +25°, bowed downward with a quadratic sag, cards tilt counter-clockwise ≈ −8°, gentle scale breathing |
+| 3.5 – 4.5 s | Fast counter-clockwise sweep: the row pivots through horizontal into a rising-right diagonal and the bow flattens out |
+| 4.5 – 7.7 s | The fan freezes into a straight cascade (bottom-left → top-right, row angle ≈ −47°, rotateX ≈ 62°) that only slides slowly down-left |
 
 ## How it works
 
@@ -35,20 +35,20 @@ The layout is not a rigid group transform. Every card gets its own position alon
 
 ```text
 x = cx + o · L · cos(φ)
-y = cy + o · L · sin(φ) + sag · |o|^1.75
+y = cy + o · L · sin(φ) + sag · o²
 rz = rz0 + o · fan
 scale = S · (1 + k · o / 6.5)
 ```
 
-where `o = i − 13/2` is the card index offset. A keyframe table in `src/Fan.tsx` stores `{S, L, φ, cx, cy, rz, rx, fan, sag, k}` for twelve points on the timeline; values are eased with `easeInOut` between keys. Each card is placed with
+where `o = i − 13/2` is the card index offset. A keyframe table in `src/Fan.tsx` stores `{S, L, φ, cx, cy, rz, rx, fan, sag, k}` for sixteen points on the timeline; values are eased with `easeInOut` between keys. Each card is placed with
 
 ```text
 translate(-50%, -50%) rotateZ(rz) rotateX(rx) scale(s)
 ```
 
-inside a `perspective: 1100px` container, with z-index stacking so later cards overlap earlier ones. Adding `rotateX` per card — rather than rotating a rigid block — reproduces the reference's keystone effect: the row can swing from +20° to −36° while every card's text stays nearly horizontal.
+inside a container with `perspective: 3200px` — a long focal length; a shorter one collapses the pitched-back cards into slivers — with z-index stacking so later cards overlap earlier ones. Adding `rotateX` per card — rather than rotating a rigid block — reproduces the reference's keystone effect: the row can swing from +25° to −47° while every card's text stays nearly horizontal.
 
-Every card carries seven stacked backing layers (white → teal-tinted edge), a 1/1 pill, a PRISM logo pill, a collection tag, a two-line name, a trait line and a footer bar. The 14 characters are SVG primitives in `src/art.tsx` (viewBox 160 × 190) — heads, visors, ears and shoulders on low-poly shard backgrounds.
+Every card carries seven stacked backing layers (white → teal-tinted edge), a 1/1 pill, a PRISM logo pill, a micro row, a plain collection tag, a two-line name and a footer bar — the reference has no trait line, so neither does this. The face is almost entirely artwork (258 of 342 px). The 14 characters are SVG primitives in `src/art.tsx` (viewBox 160 × 190) — heads, visors, ears and shoulders on low-poly shard backgrounds.
 
 ## Project structure
 
